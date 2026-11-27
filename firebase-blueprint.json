@@ -1,0 +1,300 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Registered customer or admin user profile.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "minLength": 3, "maxLength": 200 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "address": { "type": "string", "maxLength": 400 },
+        "city": { "type": "string", "maxLength": 100 },
+        "postalCode": { "type": "string", "maxLength": 20 },
+        "role": { "type": "string", "enum": ["customer", "super_admin"] },
+        "disabled": { "type": "boolean" },
+        "wishlist": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "disabled", "createdAt", "updatedAt"]
+    },
+    "AdminRegistry": {
+      "title": "AdminRegistry",
+      "description": "Trusted Super Admin registry entry.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "minLength": 3, "maxLength": 200 },
+        "role": { "type": "string", "enum": ["super_admin"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role", "createdAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Product category with bilingual labels and subcategories.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "nameBn": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 100, "pattern": "^[a-z0-9\\-]+$" },
+        "subcategories": { "type": "array" },
+        "image": { "type": "string", "maxLength": 1000 },
+        "order": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "nameBn", "slug", "subcategories", "order", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "E-commerce product catalog item.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "nameBn": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 180, "pattern": "^[a-z0-9\\-]+$" },
+        "description": { "type": "string", "minLength": 1, "maxLength": 4000 },
+        "descriptionBn": { "type": "string", "minLength": 1, "maxLength": 4000 },
+        "categoryId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "categoryName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "subcategory": { "type": "string", "maxLength": 100 },
+        "price": { "type": "number" },
+        "discountPrice": { "type": "number" },
+        "stock": { "type": "number" },
+        "images": { "type": "array" },
+        "variants": { "type": "array" },
+        "featured": { "type": "boolean" },
+        "trending": { "type": "boolean" },
+        "published": { "type": "boolean" },
+        "sku": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "nameBn", "slug", "description", "descriptionBn", "categoryId", "categoryName", "price", "stock", "images", "variants", "featured", "trending", "published", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order record.",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string", "minLength": 3, "maxLength": 64 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "customerEmail": { "type": "string", "format": "email", "maxLength": 200 },
+        "customerPhone": { "type": "string", "minLength": 5, "maxLength": 32 },
+        "shippingAddress": { "type": "string", "minLength": 4, "maxLength": 400 },
+        "city": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "postalCode": { "type": "string", "maxLength": 20 },
+        "items": { "type": "array" },
+        "subtotal": { "type": "number" },
+        "discount": { "type": "number" },
+        "shippingFee": { "type": "number" },
+        "total": { "type": "number" },
+        "couponCode": { "type": "string", "maxLength": 40 },
+        "paymentMethod": { "type": "string", "enum": ["cod", "bkash", "nagad", "gateway"] },
+        "paymentStatus": { "type": "string", "enum": ["pending", "paid", "failed", "refunded"] },
+        "orderStatus": { "type": "string", "enum": ["pending", "accepted", "processing", "shipped", "delivered", "cancelled"] },
+        "transactionId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderNumber", "userId", "customerName", "customerEmail", "customerPhone", "shippingAddress", "city", "items", "subtotal", "discount", "shippingFee", "total", "paymentMethod", "paymentStatus", "orderStatus", "createdAt", "updatedAt"]
+    },
+    "Payment": {
+      "title": "Payment",
+      "description": "Payment transaction record linked to an order.",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "orderNumber": { "type": "string", "minLength": 3, "maxLength": 64 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "method": { "type": "string", "enum": ["cod", "bkash", "nagad", "gateway"] },
+        "amount": { "type": "number" },
+        "currency": { "type": "string", "maxLength": 10 },
+        "status": { "type": "string", "enum": ["pending", "verified", "failed", "refunded"] },
+        "transactionId": { "type": "string", "maxLength": 128 },
+        "mode": { "type": "string", "enum": ["demo", "live"] },
+        "serverSignature": { "type": "string", "maxLength": 256 },
+        "refundStatus": { "type": "string", "enum": ["none", "requested", "refunded"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderId", "orderNumber", "userId", "method", "amount", "currency", "status", "mode", "refundStatus", "createdAt", "updatedAt"]
+    },
+    "Banner": {
+      "title": "Banner",
+      "description": "Storefront hero slider or promotional banner.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "titleBn": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "subtitle": { "type": "string", "maxLength": 300 },
+        "subtitleBn": { "type": "string", "maxLength": 300 },
+        "ctaText": { "type": "string", "maxLength": 60 },
+        "ctaTextBn": { "type": "string", "maxLength": 60 },
+        "ctaLink": { "type": "string", "maxLength": 300 },
+        "image": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "position": { "type": "string", "enum": ["hero", "promo_top", "promo_mid"] },
+        "active": { "type": "boolean" },
+        "order": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "titleBn", "image", "position", "active", "order", "createdAt", "updatedAt"]
+    },
+    "Advertisement": {
+      "title": "Advertisement",
+      "description": "Scheduled storefront advertisement with click and impression tracking.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "link": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "position": { "type": "string", "enum": ["bottom", "sidebar", "interstitial"] },
+        "desktopImage": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "mobileImage": { "type": "string", "maxLength": 1000 },
+        "active": { "type": "boolean" },
+        "startDate": { "type": "string", "maxLength": 40 },
+        "expiryDate": { "type": "string", "maxLength": 40 },
+        "clicks": { "type": "number" },
+        "impressions": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "link", "position", "desktopImage", "active", "startDate", "expiryDate", "clicks", "impressions", "createdAt", "updatedAt"]
+    },
+    "Coupon": {
+      "title": "Coupon",
+      "description": "Promotional discount coupon.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "discountPercent": { "type": "number" },
+        "minOrderAmount": { "type": "number" },
+        "active": { "type": "boolean" },
+        "expiryDate": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "discountPercent", "minOrderAmount", "active", "createdAt"]
+    },
+    "Settings": {
+      "title": "Settings",
+      "description": "Global storefront branding, contact, payment toggles, and policy configuration.",
+      "type": "object",
+      "properties": {
+        "siteName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "tagline": { "type": "string", "maxLength": 160 },
+        "taglineBn": { "type": "string", "maxLength": 160 },
+        "logoUrl": { "type": "string", "maxLength": 1000 },
+        "faviconUrl": { "type": "string", "maxLength": 1000 },
+        "contactEmail": { "type": "string", "maxLength": 200 },
+        "contactPhone": { "type": "string", "maxLength": 40 },
+        "contactAddress": { "type": "string", "maxLength": 300 },
+        "socialLinks": { "type": "object" },
+        "policies": { "type": "object" },
+        "paymentSettings": { "type": "object" },
+        "homepageSections": { "type": "object" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["siteName", "tagline", "contactEmail", "updatedAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "User or admin notification item.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "message": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "read": { "type": "boolean" },
+        "type": { "type": "string", "enum": ["order", "payment", "system"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "message", "read", "type", "createdAt"]
+    },
+    "AdminActivity": {
+      "title": "AdminActivity",
+      "description": "Audit log of Super Admin actions.",
+      "type": "object",
+      "properties": {
+        "adminId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "adminEmail": { "type": "string", "format": "email", "maxLength": 200 },
+        "action": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "target": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "details": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["adminId", "adminEmail", "action", "target", "createdAt"]
+    },
+    "SourceVersion": {
+      "title": "SourceVersion",
+      "description": "Versioned source code release entry.",
+      "type": "object",
+      "properties": {
+        "version": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "releaseNotes": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "fileCount": { "type": "number" },
+        "buildStatus": { "type": "string", "enum": ["verified", "pending", "failed"] },
+        "createdBy": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["version", "releaseNotes", "fileCount", "buildStatus", "createdBy", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "User profiles; PII restricted to owner or Super Admin."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRegistry" },
+      "description": "Super Admin registry documents."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Product categories."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Storefront products."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders."
+    },
+    "/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/Payment" },
+      "description": "Payment transaction logs."
+    },
+    "/banners/{bannerId}": {
+      "schema": { "$ref": "#/entities/Banner" },
+      "description": "Hero and promotional banners."
+    },
+    "/advertisements/{adId}": {
+      "schema": { "$ref": "#/entities/Advertisement" },
+      "description": "Scheduled advertisements and impression/click counters."
+    },
+    "/coupons/{couponId}": {
+      "schema": { "$ref": "#/entities/Coupon" },
+      "description": "Discount coupons."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/Settings" },
+      "description": "Global storefront configuration."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "Order and system notifications."
+    },
+    "/admin_activity/{activityId}": {
+      "schema": { "$ref": "#/entities/AdminActivity" },
+      "description": "Super Admin activity audit trail."
+    },
+    "/source_versions/{versionId}": {
+      "schema": { "$ref": "#/entities/SourceVersion" },
+      "description": "Release history for downloadable ZIP source packages."
+    }
+  }
+}

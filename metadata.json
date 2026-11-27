@@ -1,0 +1,8 @@
+{
+  "name": "A3 POINT",
+  "description": "Your Premium Shopping Destination — Luxury e-commerce storefront and independent Super Admin Dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
